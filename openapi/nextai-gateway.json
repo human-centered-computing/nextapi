@@ -1,0 +1,223 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NextAI consumer gateway",
+    "version": "1.0.0",
+    "description": "Source-verified interface, not a deployment guarantee."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.invalid"
+    }
+  ],
+  "paths": {
+    "/api/nextai/gateway/v1/providers": {
+      "get": {
+        "operationId": "listProviderRoutes",
+        "summary": "List configured model routes",
+        "security": [
+          {
+            "NextIDBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Configured routes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "modelId": {
+                        "type": "string"
+                      },
+                      "connectionId": {
+                        "type": "string"
+                      },
+                      "enabled": {
+                        "type": "boolean"
+                      },
+                      "local": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "modelId",
+                      "connectionId",
+                      "enabled",
+                      "local"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Caller not authorized"
+          }
+        }
+      }
+    },
+    "/api/nextai/gateway/v1/providers/{id}/generate": {
+      "post": {
+        "operationId": "generateWithRoute",
+        "summary": "Request a draft using a configured route",
+        "security": [
+          {
+            "NextIDBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "module": {
+                    "type": "string",
+                    "pattern": "^Next[A-Za-z0-9]{1,60}$"
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  },
+                  "dataClassification": {
+                    "type": "string",
+                    "enum": [
+                      "PUBLIC",
+                      "INTERNAL",
+                      "CONFIDENTIAL",
+                      "RESTRICTED"
+                    ],
+                    "description": "RESTRICTED is denied. A label does not grant permission."
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16000
+                  },
+                  "maxOutputTokens": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8192
+                  }
+                },
+                "required": [
+                  "module",
+                  "purpose",
+                  "dataClassification",
+                  "text",
+                  "maxOutputTokens"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Generated draft",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "modelId": {
+                      "type": "string"
+                    },
+                    "connectionId": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "fallbackUsed": {
+                      "type": "boolean"
+                    },
+                    "requiresHumanReview": {
+                      "type": "boolean"
+                    },
+                    "verified": {
+                      "type": "boolean"
+                    },
+                    "executedActions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "module",
+                    "modelId",
+                    "connectionId",
+                    "text",
+                    "fallbackUsed",
+                    "requiresHumanReview",
+                    "verified",
+                    "executedActions"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or disallowed request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Caller not authorized"
+          },
+          "429": {
+            "description": "Too many requests"
+          },
+          "503": {
+            "description": "Service or provider unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "NextIDBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
