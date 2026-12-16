@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NextAPI · Yerel test alanı</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="tag">NextAPI / Localhost</p>
+      <h1>API dokümantasyonu ve test alanı</h1>
+      <p>Örnek JSON’u düzenleyebilirsiniz. Örnek doğrulaması tarayıcıda kalır, veri göndermez. Yalnız sentetik metin kullanın. Canlı kontroller yalnız iki sabit yerel adresi, oturum açmadan ve veri göndermeden sorgular. Model çalıştırmaz, maskeleme yapmaz ve yanıt gövdesini okumaz.</p>
+    </header>
+    <div class="modules">
+      <article>
+        <h2>NextAI</h2>
+        <p>Gateway v1 · Kaynakta doğrulanan sözleşme</p>
+        <nav aria-label="NextAI dokümanları"><a href="/docs/nextai.md">Kullanım kılavuzu</a> <a href="/openapi/nextai-gateway.json">OpenAPI JSON</a></nav>
+        <section><h3>Sentetik üretim örneği</h3><label for="ai-editor">Düzenlenebilir örnek JSON (sentetik veri)</label><textarea id="ai-editor" rows="8" maxlength="4000" spellcheck="false" autocomplete="off"></textarea><button type="button" data-example="/api/examples/nextai" data-editor="ai-editor" data-result="ai-example">Örneği geri yükle</button> <button type="button" data-preview="ai" data-editor="ai-editor" data-result="ai-example">Yerel örneği doğrula</button><pre id="ai-example" aria-live="polite">Henüz gösterilmedi.</pre></section>
+        <section><h3>Canlı yerel kontrol · Sağlayıcı listesi</h3><button type="button" data-case="/api/probes/nextai" data-result="ai-live">GET durumunu kontrol et</button> <button type="button" data-case="/api/probes/nextai-health" data-result="ai-live">Sağlık yolu GET</button><pre id="ai-live" aria-live="polite">Henüz sorgulanmadı.</pre></section>
+        <section><h3>İzole gerçek Gemini testi · Son kayıt</h3><p>NextAI, Java NextShield mTLS ve kimliği doğrulanmış yerel Antigravity birlikte sınandı. Bu kayıt aktif NextLife rotası veya yeni bir sağlayıcı çağrısı değildir.</p><button type="button" data-case="/api/evidence/nextai-gemini" data-result="gemini-evidence">Gerçek test sonucunu göster</button><pre id="gemini-evidence" aria-live="polite">Henüz gösterilmedi.</pre></section>
+      </article>
+      <article>
+        <h2>NextShield</h2>
+        <p>Taslak · Maskeleme bağlantısı yayımlanmış sözleşme değildir</p>
+        <nav aria-label="NextShield dokümanları"><a href="/docs/nextshield.md">Entegrasyon taslağı</a></nav>
+        <section><h3>Sentetik koruma örneği</h3><label for="shield-editor">Düzenlenebilir örnek JSON (taslak)</label><textarea id="shield-editor" rows="5" maxlength="4000" spellcheck="false" autocomplete="off"></textarea><button type="button" data-example="/api/examples/nextshield" data-editor="shield-editor" data-result="shield-example">Örneği geri yükle</button> <button type="button" data-preview="shield" data-editor="shield-editor" data-result="shield-example">Yerel örneği doğrula</button><pre id="shield-example" aria-live="polite">Henüz gösterilmedi.</pre></section>
+        <section><h3>Canlı yerel kontrol · Sağlık yolu</h3><button type="button" data-case="/api/probes/nextshield" data-result="shield-live">GET durumunu kontrol et</button><pre id="shield-live" aria-live="polite">Henüz sorgulanmadı.</pre></section>
+        <section><h3>İzole Java laboratuvarı · Son test kaydı</h3><p>Bu kayıt ayrı bir Docker testine aittir; portal durumu değildir.</p><button type="button" data-case="/api/evidence/nextshield" data-result="shield-evidence">Son izole kanıtı göster</button><pre id="shield-evidence" aria-live="polite">Henüz gösterilmedi.</pre></section>
+      </article>
+    </div>
+    <section class="module-receipt" aria-labelledby="module-heading">
+      <h2 id="module-heading">20 modül · Kayıtlı localhost ön kontrolü</h2>
+      <p>Yerel Docker ve GET durumlarıdır. HTTP başarısı işlev testi değildir; kimlik reddi servis arızası değildir. Buradan yeni istek yapılmaz.</p>
+      <button type="button" id="module-load">20 modülün sonuçlarını göster</button>
+      <p id="module-status" aria-live="polite">Henüz gösterilmedi.</p>
+      <div class="table-scroll" id="module-table" hidden><table><thead><tr><th scope="col">Modül</th><th scope="col">Docker</th><th scope="col">HTTP</th><th scope="col">Sonuç</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+</body>
+</html>
