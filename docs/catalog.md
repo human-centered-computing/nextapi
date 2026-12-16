@@ -42,3 +42,5 @@ This is an interface inventory, not a deployment registry. “Catalogued” mean
 | NextVision | Catalogued | Contract review pending |
 | NextVoice | Catalogued | [Owning source](https://github.com/human-centered-computing/nextvoice) |
 | NextVote | Catalogued | Contract review pending |
+
+Local module pages use `http://nextlife.localhost/nextapi/<module-id>` (lowercase, e.g. [NextShield](http://nextlife.localhost/nextapi/nextshield)). [Local operation samples](local-test-catalog.json) distinguish observed route checks, documented examples and isolated Java tests. Modules without a verified contract appear in the index without invented endpoints. Editing a documentation example does not send a request. The dedicated NextShield localhost synthetic test is separate and explicitly runs its authorized test operation.
