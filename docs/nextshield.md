@@ -37,3 +37,14 @@ The [NextShield workspace](http://nextlife.localhost/nextshield) and [NextAPI mo
 | `POST /api/nextshield/test/restore` | Copy the masking result's `original`, `masked`, `mode` and `receipt`. Add `processed` with the exact current mask tokens once each. Example in strict mode: `Kullanıcının e-posta adresi <email token> olup <organization token> kurumuna üyeliği bulunmaktadır.` The fixed `"Rapor: "` transformation is also accepted. | `restored` contains the edited heading plus the original values |
 
 This adapter accepts only the synthetic fixture and bounded test wording; raw identifiers, unknown or duplicated mask tokens and unrelated wording are rejected. Generic mask and restore endpoints are not exposed through the portal. Local health alone is not proof that masking worked. The complete normal/strict browser test is separate from any institutional release.
+
+## Private Java API: typed one-way sanitization
+
+`POST /v1/sanitize` is not a portal operation. The authorized internal workload uses mTLS and UTF-8 form fields `text`, `mode=strict`, `profile`, and `format`.
+
+| Profile | Format | Output |
+| --- | --- | --- |
+| `nextvoice-feedback-text-v1` | `TEXT` | Plain text with recognized sensitive patterns redacted; unknown personal details may remain. |
+| `nextvoice-feedback-json-v1` | `JSON` | Allowlisted JSON; eligible kind values remain, title and description become fixed placeholders, and unknown fields are dropped. |
+
+For JSON, serialize the input object into the form's `text` field (synthetic example: `{"title":"Test Heading"}` returns `{"title":"[NS_REDACTED]"}`). The server binds profiles to the authenticated workload; unknown profiles or malformed input are rejected. This operation returns no restoration receipt or mapping and does not authorize publication. Block on failure; never use the unprocessed input as a fallback.
