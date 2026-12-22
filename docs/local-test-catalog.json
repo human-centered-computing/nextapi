@@ -1,9 +1,16 @@
 [
   {
+    "id": "nextagora",
     "name": "NextAgora",
     "operations": []
   },
   {
+    "id": "nextagro",
+    "name": "NextAgro",
+    "operations": []
+  },
+  {
+    "id": "nextai",
     "name": "NextAI",
     "operations": [
       {
@@ -44,30 +51,111 @@
           "text": "7 + 5 sonucunu rakam olarak yaz",
           "maxOutputTokens": 16
         }
+      },
+      {
+        "id": "ai-agents",
+        "method": "GET",
+        "path": "/api/nextai/agents",
+        "mode": "route-check",
+        "sample": {
+          "method": "GET",
+          "path": "/api/nextai/agents",
+          "headers": {
+            "Accept": "application/json"
+          }
+        }
+      },
+      {
+        "id": "ai-agent-generate",
+        "method": "POST",
+        "path": "/api/nextai/agents/{id}/generate",
+        "mode": "contract",
+        "sample": {
+          "dataClassification": "INTERNAL",
+          "text": "Kısa bir teknik özet hazırla."
+        }
+      },
+      {
+        "id": "ai-agent-deliberate",
+        "method": "POST",
+        "path": "/api/nextai/agents/{id}/deliberate",
+        "mode": "contract",
+        "sample": {
+          "routeIds": [
+            "llama-confidential",
+            "llama-large-confidential"
+          ],
+          "dataClassification": "CONFIDENTIAL",
+          "discussion": false,
+          "text": "Taslağı değerlendir."
+        }
+      },
+      {
+        "id": "ai-discovery-scan",
+        "method": "POST",
+        "path": "/api/nextai/discovery/scan",
+        "mode": "contract",
+        "sample": {}
       }
     ]
   },
   {
+    "id": "nextapi",
+    "name": "NextAPI",
+    "operations": []
+  },
+  {
+    "id": "nextapproval",
     "name": "NextApproval",
     "operations": []
   },
   {
+    "id": "nextarchitecture",
+    "name": "NextArchitecture",
+    "operations": []
+  },
+  {
+    "id": "nextarchive",
+    "name": "NextArchive",
+    "operations": []
+  },
+  {
+    "id": "nextarticle",
+    "name": "NextArticle",
+    "operations": []
+  },
+  {
+    "id": "nextaudit",
+    "name": "NextAudit",
+    "operations": []
+  },
+  {
+    "id": "nextcatalog",
     "name": "NextCatalog",
     "operations": []
   },
   {
+    "id": "nextcity",
+    "name": "NextCity",
+    "operations": []
+  },
+  {
+    "id": "nextcode",
     "name": "NextCode",
     "operations": []
   },
   {
+    "id": "nextcollect",
     "name": "NextCollect",
     "operations": []
   },
   {
+    "id": "nextconfig",
     "name": "NextConfig",
     "operations": []
   },
   {
+    "id": "nextcontribution",
     "name": "NextContribution",
     "operations": [
       {
@@ -86,6 +174,17 @@
     ]
   },
   {
+    "id": "nextcouncil",
+    "name": "NextCouncil",
+    "operations": []
+  },
+  {
+    "id": "nextdata",
+    "name": "NextData",
+    "operations": []
+  },
+  {
+    "id": "nextdesign",
     "name": "NextDesign",
     "operations": [
       {
@@ -104,34 +203,99 @@
     ]
   },
   {
+    "id": "nextdeveloper",
     "name": "NextDeveloper",
     "operations": []
   },
   {
+    "id": "nextdevops",
+    "name": "NextDevOps",
+    "operations": []
+  },
+  {
+    "id": "nextdocs",
     "name": "NextDocs",
     "operations": []
   },
   {
+    "id": "nextenergy",
+    "name": "NextEnergy",
+    "operations": []
+  },
+  {
+    "id": "nextethics",
     "name": "NextEthics",
     "operations": []
   },
   {
+    "id": "nextevidence",
     "name": "NextEvidence",
     "operations": []
   },
   {
+    "id": "nextevidence-public",
+    "name": "nextevidence-public",
+    "operations": []
+  },
+  {
+    "id": "nextflow",
     "name": "NextFlow",
     "operations": []
   },
   {
+    "id": "nextform",
     "name": "NextForm",
     "operations": []
   },
   {
+    "id": "nextgeo",
+    "name": "NextGeo",
+    "operations": []
+  },
+  {
+    "id": "nextgithub",
+    "name": "NextGithub",
+    "internal": true,
+    "operations": [
+      {
+        "id": "github-health-contract",
+        "method": "GET",
+        "path": "/api/nextgithub/health",
+        "mode": "contract",
+        "sample": {
+          "method": "GET",
+          "path": "/api/nextgithub/health"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nexthealthy",
+    "name": "NextHealthy",
+    "operations": []
+  },
+  {
+    "id": "nexthome",
+    "name": "NextHome",
+    "operations": []
+  },
+  {
+    "id": "nexthuman",
     "name": "NextHuman",
     "operations": []
   },
   {
+    "id": "nexthumanai",
+    "name": "NextHumanAI",
+    "operations": []
+  },
+  {
+    "id": "nexthumancenteredtransformationarchitect",
+    "name": "NextHumanCenteredTransformationArchitect",
+    "operations": []
+  },
+  {
+    "id": "nextid",
     "name": "NextID",
     "operations": [
       {
@@ -150,10 +314,32 @@
     ]
   },
   {
+    "id": "nextintegration",
+    "name": "NextIntegration",
+    "operations": []
+  },
+  {
+    "id": "nextiot",
+    "name": "NextIoT",
+    "operations": []
+  },
+  {
+    "id": "nextknowledge",
+    "name": "NextKnowledge",
+    "operations": []
+  },
+  {
+    "id": "nextlawyer",
+    "name": "NextLawyer",
+    "operations": []
+  },
+  {
+    "id": "nextledger",
     "name": "NextLedger",
     "operations": []
   },
   {
+    "id": "nextlife",
     "name": "NextLife",
     "operations": [
       {
@@ -172,6 +358,17 @@
     ]
   },
   {
+    "id": "nextlife-framework",
+    "name": "NextLife-Framework",
+    "operations": []
+  },
+  {
+    "id": "nextlifecoin",
+    "name": "NextLifeCoin",
+    "operations": []
+  },
+  {
+    "id": "nextlog",
     "name": "NextLog",
     "operations": [
       {
@@ -190,14 +387,17 @@
     ]
   },
   {
+    "id": "nextmessage",
     "name": "NextMessage",
     "operations": []
   },
   {
+    "id": "nextmonitor",
     "name": "NextMonitor",
     "operations": []
   },
   {
+    "id": "nextnotify",
     "name": "NextNotify",
     "operations": [
       {
@@ -216,6 +416,12 @@
     ]
   },
   {
+    "id": "nextopensource",
+    "name": "NextOpenSource",
+    "operations": []
+  },
+  {
+    "id": "nextorg",
     "name": "NextOrg",
     "operations": [
       {
@@ -234,10 +440,12 @@
     ]
   },
   {
+    "id": "nextperson",
     "name": "NextPerson",
     "operations": []
   },
   {
+    "id": "nextproject",
     "name": "NextProject",
     "operations": [
       {
@@ -256,6 +464,12 @@
     ]
   },
   {
+    "id": "nextreport",
+    "name": "NextReport",
+    "operations": []
+  },
+  {
+    "id": "nextresult",
     "name": "NextResult",
     "operations": [
       {
@@ -274,22 +488,32 @@
     ]
   },
   {
+    "id": "nextroadmap",
     "name": "NextRoadmap",
     "operations": []
   },
   {
+    "id": "nextrole",
     "name": "NextRole",
     "operations": []
   },
   {
+    "id": "nextsearch",
     "name": "NextSearch",
     "operations": []
   },
   {
+    "id": "nextsecurity",
+    "name": "NextSecurity",
+    "operations": []
+  },
+  {
+    "id": "nextsetup",
     "name": "NextSetup",
     "operations": []
   },
   {
+    "id": "nextshield",
     "name": "NextShield",
     "operations": [
       {
@@ -361,14 +585,40 @@
           "mode": "normal",
           "receipt": "<receipt from the same measurement>"
         }
+      },
+      {
+        "id": "shield-java-sanitize-text",
+        "method": "POST",
+        "path": "/v1/sanitize",
+        "mode": "isolated-java",
+        "sample": {
+          "text": "Asansör kapısı açılmıyor.",
+          "mode": "strict",
+          "profile": "nextvoice-feedback-text-v1",
+          "format": "TEXT"
+        }
+      },
+      {
+        "id": "shield-java-sanitize-json",
+        "method": "POST",
+        "path": "/v1/sanitize",
+        "mode": "isolated-java",
+        "sample": {
+          "text": "{\"title\": \"Asansör kapısı\"}",
+          "mode": "strict",
+          "profile": "nextvoice-feedback-json-v1",
+          "format": "JSON"
+        }
       }
     ]
   },
   {
+    "id": "nextstorage",
     "name": "NextStorage",
     "operations": []
   },
   {
+    "id": "nextsupport",
     "name": "NextSupport",
     "operations": [
       {
@@ -387,14 +637,27 @@
     ]
   },
   {
+    "id": "nexttask",
     "name": "NextTask",
     "operations": []
   },
   {
+    "id": "nextteach",
+    "name": "NextTeach",
+    "operations": []
+  },
+  {
+    "id": "nextview",
+    "name": "NextView",
+    "operations": []
+  },
+  {
+    "id": "nextvision",
     "name": "NextVision",
     "operations": []
   },
   {
+    "id": "nextvoice",
     "name": "NextVoice",
     "operations": [
       {
@@ -409,11 +672,40 @@
             "Accept": "application/json"
           }
         }
+      },
+      {
+        "id": "voice-units",
+        "method": "GET",
+        "path": "/api/nextvoice/units",
+        "mode": "route-check",
+        "sample": {
+          "method": "GET",
+          "path": "/api/nextvoice/units",
+          "headers": {
+            "Accept": "application/json"
+          }
+        }
       }
     ]
   },
   {
+    "id": "nextvoicecenter",
+    "name": "NextVoiceCenter",
+    "operations": []
+  },
+  {
+    "id": "nextvoiceresponse",
+    "name": "NextVoiceResponse",
+    "operations": []
+  },
+  {
+    "id": "nextvote",
     "name": "NextVote",
+    "operations": []
+  },
+  {
+    "id": "nextwater",
+    "name": "NextWater",
     "operations": []
   }
 ]
